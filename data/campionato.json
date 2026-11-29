@@ -877,14 +877,18 @@
       "data": "27/11/2026",
       "ora": "21:00",
       "giornata": "5 andata",
-      "risultato": null,
+      "risultato": [
+        34,
+        104
+      ],
       "campo_gioco": {
         "nome": "Palestra Anna Frank",
         "indirizzo": "Via Drubiaglio 1 10051 AVIGLIANA (TO)",
         "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Drubiaglio+1+10051+AVIGLIANA+%28TO%29",
         "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86098&codice_ar=1&giornata=5",
         "acquisito_il": "2026-11-17T06:29:56+00:00"
-      }
+      },
+      "acquisito_il": "2026-11-29T13:21:41+00:00"
     },
     {
       "id": "8730",
@@ -1260,6 +1264,6 @@
       "risultato": null
     }
   ],
-  "ultimo_aggiornamento_fip": "2026-11-28T21:17:03+00:00",
-  "ultimo_controllo_fip": "2026-11-29T03:45:05+00:00"
+  "ultimo_aggiornamento_fip": "2026-11-29T13:21:41+00:00",
+  "ultimo_controllo_fip": "2026-11-29T13:21:41+00:00"
 }
