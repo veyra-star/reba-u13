@@ -1,5 +1,5 @@
 {
-  "tentativo_utc": "2026-11-28T19:09:39+00:00",
+  "tentativo_utc": "2026-11-29T00:51:06+00:00",
   "gironi": {
     "A": {
       "giornate": {
@@ -70,9 +70,17 @@
               31
             ]
           }
+        },
+        "1:5": {
+          "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86095&codice_ar=1&giornata=5",
+          "codici_trovati": [
+            "8669",
+            "8670"
+          ],
+          "risultati": {}
         }
       },
-      "data_limite": "2026-11-28"
+      "data_limite": "2026-11-29"
     },
     "B": {
       "giornate": {
@@ -157,7 +165,7 @@
           }
         }
       },
-      "data_limite": "2026-11-28"
+      "data_limite": "2026-11-29"
     },
     "C": {
       "giornate": {
@@ -228,9 +236,16 @@
               69
             ]
           }
+        },
+        "1:5": {
+          "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86097&codice_ar=1&giornata=5",
+          "codici_trovati": [
+            "8710"
+          ],
+          "risultati": {}
         }
       },
-      "data_limite": "2026-11-28"
+      "data_limite": "2026-11-29"
     },
     "D": {
       "giornate": {
@@ -305,12 +320,13 @@
         "1:5": {
           "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86098&codice_ar=1&giornata=5",
           "codici_trovati": [
-            "8729"
+            "8729",
+            "8730"
           ],
           "risultati": {}
         }
       },
-      "data_limite": "2026-11-28"
+      "data_limite": "2026-11-29"
     },
     "E": {
       "giornate": {
@@ -385,6 +401,7 @@
         "1:5": {
           "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86099&codice_ar=1&giornata=5",
           "codici_trovati": [
+            "8749",
             "8750"
           ],
           "risultati": {
@@ -395,7 +412,7 @@
           }
         }
       },
-      "data_limite": "2026-11-28"
+      "data_limite": "2026-11-29"
     }
   },
   "errori": []
