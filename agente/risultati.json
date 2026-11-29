@@ -559,6 +559,19 @@
         34,
         104
       ]
+    },
+    "8670": {
+      "id": "8670",
+      "girone": "A",
+      "casa": "BANCA B.T.M.",
+      "trasferta": "NEW BASKET ABET",
+      "data": "29/11/2026",
+      "ora": "14:30",
+      "giornata": "5 andata",
+      "risultato": [
+        33,
+        56
+      ]
     }
   }
 }
