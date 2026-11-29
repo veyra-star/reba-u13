@@ -546,6 +546,19 @@
         155,
         10
       ]
+    },
+    "8729": {
+      "id": "8729",
+      "girone": "D",
+      "casa": "AVIGLIANA BASKET",
+      "trasferta": "POLISPORTIVA REBA",
+      "data": "27/11/2026",
+      "ora": "21:00",
+      "giornata": "5 andata",
+      "risultato": [
+        34,
+        104
+      ]
     }
   }
 }
