@@ -1,7 +1,7 @@
 name: Agente indipendente FIP
 on:
   schedule:
-    # Run even when GitHub starts a scheduled event late.
+    # Hourly schedule; refreshed 2026-11-29. GitHub may start scheduled events late.
     - cron: '47 * * * *'
   workflow_dispatch:
   push:
