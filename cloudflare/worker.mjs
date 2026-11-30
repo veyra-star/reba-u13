@@ -24,13 +24,13 @@ function github(path, env, body) {
     method: body ? 'POST' : 'GET',
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${env.GITHUB_TOKEN.trim()}`,
       'X-GitHub-Api-Version': '2026-03-10',
       'User-Agent': 'reba-u13-controllo-fip',
       ...(body ? { 'Content-Type': 'application/json' } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(10000),
   });
 }
@@ -53,10 +53,18 @@ async function dispatch(request, env, respond) {
   if (!candidate || !sameSignature(await sign('reba:auth', candidate), await sign('reba:auth', env.ADMIN_PASSWORD))) {
     return respond({ error: 'invalid_key' }, 401);
   }
+  if (!/^github_pat_[A-Za-z0-9_]+$/.test(env.GITHUB_TOKEN.trim())) {
+    return respond({ error: 'github_token_format' }, 502);
+  }
   const dispatchLimit = await env.DISPATCH_LIMIT.limit({ key: 'update.yml' });
   if (!dispatchLimit.success) return respond({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
 
-  const result = await github('/actions/workflows/update.yml/dispatches', env, { ref: 'main' });
+  let result;
+  try {
+    result = await github('/actions/workflows/update.yml/dispatches', env, { ref: 'main' });
+  } catch {
+    return respond({ error: 'github_connection_error' }, 502);
+  }
   if (result.status !== 200) {
     const errors = {
       401: 'github_token_invalid',
@@ -65,10 +73,12 @@ async function dispatch(request, env, respond) {
       422: 'github_dispatch_rejected',
       429: 'github_rate_limited',
     };
-    return respond({ error: errors[result.status] || 'dispatch_unconfirmed' }, 502);
+    const error = errors[result.status] || 'github_dispatch_unconfirmed';
+    return respond({ error, upstreamStatus: result.status }, 502);
   }
-  const { workflow_run_id: id } = await result.json();
-  if (!Number.isSafeInteger(id) || id < 1) return respond({ error: 'dispatch_unconfirmed' }, 502);
+  const data = await result.json().catch(() => null);
+  const id = data?.workflow_run_id;
+  if (!Number.isSafeInteger(id) || id < 1) return respond({ error: 'github_reply_invalid' }, 502);
 
   const value = `${id}.${Date.now() + receiptLifetime}`;
   const signature = await sign(`reba:run:${value}`, receiptSecret(env));
@@ -133,7 +143,7 @@ export default {
       if (method === 'POST') return await dispatch(request, env, respond);
       return await status(request, env, respond);
     } catch {
-      return respond({ error: method === 'POST' ? 'dispatch_unconfirmed' : 'status_unavailable' }, 502);
+      return respond({ error: method === 'POST' ? 'worker_dispatch_error' : 'status_unavailable' }, 502);
     }
   },
 };

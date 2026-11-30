@@ -33,6 +33,11 @@ if (panel) {
   }
 
   const dispatchErrors = {
+    github_token_format: 'Il valore salvato come GITHUB_TOKEN non ha il formato di un token fine-grained.',
+    github_connection_error: 'Il Worker non ha potuto contattare GitHub. Attendi un minuto prima di riprovare.',
+    github_reply_invalid: 'GitHub ha risposto senza un identificativo del controllo. Verifica le esecuzioni prima di riprovare.',
+    worker_dispatch_error: 'Il Worker ha avuto un errore interno durante l’avvio.',
+    unavailable: 'Il Worker richiede entrambi i segreti e i limiti Cloudflare attivi.',
     github_token_invalid: 'GitHub ha rifiutato il token configurato nel Worker.',
     github_access_denied: 'GitHub ha negato l’accesso. Verifica che il token abbia Actions: Read and write.',
     github_workflow_inaccessible: 'GitHub non rende disponibile il workflow a questo token.',
@@ -121,10 +126,12 @@ if (panel) {
       } else if (response.status === 429) {
         status.textContent = 'Limite di richieste raggiunto. Riprova tra un minuto.';
       } else {
-        status.textContent = dispatchErrors[data.error] || 'Avvio non confermato. Attendi un minuto prima di riprovare.';
+        status.textContent = dispatchErrors[data.error] || (Number.isInteger(data.upstreamStatus)
+          ? `GitHub ha risposto con il codice ${data.upstreamStatus}. Verifica le esecuzioni prima di riprovare.`
+          : `Avvio non confermato dal Worker (codice ${response.status}).`);
       }
     } catch {
-      status.textContent = 'Avvio non confermato. Attendi un minuto prima di riprovare.';
+      status.textContent = 'Il browser non ha ricevuto una risposta valida dal Worker.';
     } finally {
       submit.disabled = false;
       if (!receipt) button.disabled = false;

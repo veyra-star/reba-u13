@@ -5,7 +5,7 @@ import worker from './worker.mjs';
 const origin = 'https://veyra-star.github.io';
 const base = 'https://reba.example';
 const admin = 'local-test-key';
-const token = 'local-test-token';
+const token = 'github_pat_local_test_token';
 
 function limiter(maximum) {
   const counts = new Map();
@@ -74,6 +74,7 @@ test('tracks the exact dispatched run until current data reaches Pages', async t
   const upstream = t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (url.endsWith('/actions/workflows/update.yml/dispatches')) {
       assert.equal(options.method, 'POST');
+      assert.equal(options.redirect, 'manual');
       assert.equal(options.headers.Authorization, 'Bearer ' + token);
       assert.equal(options.headers['X-GitHub-Api-Version'], '2026-03-10');
       assert.deepEqual(JSON.parse(options.body), { ref: 'main' });
@@ -115,10 +116,24 @@ test('reports GitHub token and permission errors only to an authorized caller', 
 
   const invalid = await fixture().start(admin);
   assert.equal(invalid.status, 502);
-  assert.deepEqual(await invalid.json(), { error: 'github_token_invalid' });
+  assert.deepEqual(await invalid.json(), { error: 'github_token_invalid', upstreamStatus: 401 });
 
   upstreamStatus = 403;
   const denied = await fixture().start(admin);
   assert.equal(denied.status, 502);
-  assert.deepEqual(await denied.json(), { error: 'github_access_denied' });
+  assert.deepEqual(await denied.json(), { error: 'github_access_denied', upstreamStatus: 403 });
+});
+
+test('identifies malformed token values and upstream connection failures', async t => {
+  const upstream = t.mock.method(globalThis, 'fetch', async () => {
+    throw new TypeError('Network failure');
+  });
+  const api = fixture();
+  api.env.GITHUB_TOKEN = 'local-key-instead-of-a-token';
+  assert.deepEqual(await (await api.start(admin)).json(), { error: 'github_token_format' });
+  assert.equal(upstream.mock.callCount(), 0);
+
+  api.env.GITHUB_TOKEN = '  ' + token + '\n';
+  assert.deepEqual(await (await api.start(admin)).json(), { error: 'github_connection_error' });
+  assert.equal(upstream.mock.calls[0].arguments[1].headers.Authorization, 'Bearer ' + token);
 });
