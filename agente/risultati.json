@@ -585,6 +585,19 @@
         27,
         60
       ]
+    },
+    "8730": {
+      "id": "8730",
+      "girone": "D",
+      "casa": "POLISPORTIVA REBA BIANCO",
+      "trasferta": "SAN MAURO BASKET",
+      "data": "29/11/2026",
+      "ora": "16:15",
+      "giornata": "5 andata",
+      "risultato": [
+        63,
+        51
+      ]
     }
   }
 }
