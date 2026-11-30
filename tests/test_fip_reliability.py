@@ -113,6 +113,28 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(publication.compare(expected, expected), [])
         self.assertEqual(publication.compare(expected, {'partite': []}), ['8703'])
         self.assertEqual(publication.compare(expected, {'partite': [{'id': '8703', 'risultato': [22, 103]}]}), ['8703'])
+        self.assertEqual(publication.compare({'partite': [{'id': '8703', 'risultato': None}]}, {'partite': []}), ['8703'])
+
+    def test_publication_waits_for_current_check_even_when_scores_match(self):
+        expected = {
+            'ultimo_controllo_fip': '2026-11-30T12:00:00Z',
+            'partite': [{'id': '8703', 'risultato': [6, 103]}],
+        }
+        stale = dict(expected, ultimo_controllo_fip='2026-11-30T11:00:00Z')
+        with patch.object(sys, 'argv', ['verify_published.py', '--attempts', '2']), \
+                patch.object(Path, 'read_text', return_value=json.dumps(expected)), \
+                patch.object(publication.requests, 'get', side_effect=[
+                    Mock(json=Mock(return_value=stale)), Mock(json=Mock(return_value=expected)),
+                ]) as get, patch.object(publication.time, 'sleep'), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(publication.main(), 0)
+            self.assertEqual(get.call_count, 2)
+
+    def test_dashboard_recovery_only_when_successful_check_is_stale_or_missing(self):
+        now = publication.last_check({'ultimo_controllo_fip': '2026-11-30T12:00:00Z'})
+        self.assertFalse(publication.recovery_needed({'ultimo_controllo_fip': '2026-11-30T11:00:00Z'}, now))
+        self.assertTrue(publication.recovery_needed({'ultimo_controllo_fip': '2026-11-30T10:00:00+00:00'}, now))
+        self.assertTrue(publication.recovery_needed({'ultimo_controllo_fip': '2026-11-30T11:00:00'}, now))
+        self.assertTrue(publication.recovery_needed({}, now))
 
     def test_workflows_never_skip_for_delayed_clock(self):
         for name in ('update.yml', 'agente-fip.yml'):
@@ -120,6 +142,7 @@ class ReliabilityTests(unittest.TestCase):
             self.assertNotIn('local_time', source)
             self.assertNotIn('local.hour', source)
             self.assertIn('group: reba-fip-writes', source)
+            self.assertIn('ref: ${{ github.ref_name }}', source)
             self.assertIn('steps.check.outcome', source)
 
 
