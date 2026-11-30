@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Collaudo del controllo FIP</title>
+<script type="module" src="./controllo-fip.js"></script>
+</head>
+<body>
+<main>
+<h1>Collaudo del controllo FIP</h1>
+<div data-fip-worker="" hidden>
+  <button type="button" aria-expanded="false" aria-controls="fip-check-form">Controlla ora</button>
+  <form id="fip-check-form" hidden>
+    <label for="fip-check-key">Chiave di aggiornamento</label>
+    <input id="fip-check-key" type="password" autocomplete="off" required maxlength="128">
+    <button type="submit">Avvia controllo</button>
+  </form>
+  <p role="status"></p>
+</div>
+</main>
+</body>
+</html>

@@ -45,7 +45,14 @@
 .match-filters select:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:800px){#risultati .section-head{flex-wrap:wrap}.match-filters{max-width:100%}}
 
-.pills .fip-check{display:inline-flex;align-items:center;padding:7px 13px;border:1px solid var(--lime);border-radius:50px;color:var(--lime);font-size:13px;font-weight:700;text-decoration:none}
-.pills .fip-check:hover{background:var(--lime);color:var(--bg)}
-.pills .fip-check:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
-.fip-check-help{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+
+.manual-fip{margin-top:12px}
+.manual-fip .fip-check{padding:7px 13px;border-color:var(--lime);border-radius:50px;background:transparent;color:var(--lime)}
+.manual-fip .fip-check:hover:not(:disabled){background:var(--lime);color:var(--bg)}
+.manual-fip button:focus-visible,.manual-fip input:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.manual-fip button:disabled{cursor:wait;opacity:.65}
+.manual-fip form:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.manual-fip label{flex-basis:100%;font-size:13px}
+.manual-fip input{min-width:0;max-width:100%}
+.manual-fip [role="status"]{margin:8px 0 0;font-size:13px}
+.manual-fip [role="status"]:empty{display:none}

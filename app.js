@@ -415,17 +415,21 @@ function render() {
   $('#teams').innerHTML = Object.entries(db.squadre).map(([g,teams]) => `<div><b>GIRONE ${escapeHTML(g)}</b>${teams.map(t => `<p>${escapeHTML(short(t))}</p>`).join('')}</div>`).join('');
   $('#simStatus').textContent = Object.keys(sim).length ? `${Object.keys(sim).length} simulazione/i attiva/e · risultati non ufficiali` : '';
 }
-fetch('data/campionato.json').then(r => r.json()).then(data => {
-  db = data;
+async function loadFipData(response, expectedCheck) {
+  if (!response.ok) throw new Error('Dati FIP indisponibili');
+  const data = await response.json();
+  if (expectedCheck && !(Date.parse(data.ultimo_controllo_fip) >= Date.parse(expectedCheck))) {
+    throw new Error('Dati FIP in pubblicazione');
+  }
   // Controllo strutturale: ogni girone deve avere 20 gare, ogni squadra 8.
   const errors = [];
   const seenIds = new Set();
-  for (const game of db.partite) {
+  for (const game of data.partite) {
     if (seenIds.has(String(game.id))) errors.push(`Gara duplicata: ${game.id}`);
     seenIds.add(String(game.id));
   }
-  for (const [group, teams] of Object.entries(db.squadre)) {
-    const games = db.partite.filter(p => p.girone === group);
+  for (const [group, teams] of Object.entries(data.squadre)) {
+    const games = data.partite.filter(p => p.girone === group);
     if (games.length !== 20) errors.push(`Girone ${group}: ${games.length}/20 gare`);
     for (const team of teams) {
       const n = games.filter(p => p.casa === team || p.trasferta === team).length;
@@ -435,9 +439,11 @@ fetch('data/campionato.json').then(r => r.json()).then(data => {
   if (errors.length) {
     console.error('Calendario non valido:', errors);
     $('#status').textContent = 'ATTENZIONE: calendario incompleto, controllare la console.';
-    alert('Calendario incompleto o non valido: ' + errors.join('; '));
-    return;
+    throw new Error('Calendario incompleto o non valido: ' + errors.join('; '));
   }
+  db = data;
+  const selectedGroup = $('#matchGroup').value;
+  const selectedMatch = $('#simMatch').value;
   if (db.ultimo_controllo_fip) {
     const checked = new Date(db.ultimo_controllo_fip);
     const day = checked.toLocaleDateString('it-IT', { timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -446,6 +452,7 @@ fetch('data/campionato.json').then(r => r.json()).then(data => {
     $('#status').textContent = 'Risultati FIP sincronizzati.';
   }
   $('#matchGroup').innerHTML = '<option value="all">Tutti i gironi</option>' + Object.keys(db.squadre).map(g => `<option value="${escapeHTML(g)}">Girone ${escapeHTML(g)}</option>`).join('');
+  if (db.squadre[selectedGroup]) $('#matchGroup').value = selectedGroup;
   $('#matchGroup').onchange = render;
   $('#onlyReba').onchange = render;
   // Raggruppa per giornata ufficiale, quando disponibile nei dati.
@@ -453,6 +460,11 @@ fetch('data/campionato.json').then(r => r.json()).then(data => {
   const available = db.partite.filter(p => !p.risultato).sort((a,b) =>
     date(a.data) - date(b.data) || String(a.ora || '').localeCompare(String(b.ora || '')) || String(a.girone).localeCompare(String(b.girone))
   );
+  if (expectedCheck) {
+    for (const id of Object.keys(sim)) {
+      if (db.partite.some(p => String(p.id) === id && p.risultato)) delete sim[id];
+    }
+  }
   const groups = new Map();
   for (const p of available) {
     const hasRound = p.giornata !== undefined && p.giornata !== null && String(p.giornata).trim() !== '';
@@ -465,6 +477,7 @@ fetch('data/campionato.json').then(r => r.json()).then(data => {
       `<option value="${escapeHTML(p.id)}">${escapeHTML(p.data)} · Girone ${escapeHTML(p.girone)} · ${escapeHTML(short(p.casa))} vs ${escapeHTML(short(p.trasferta))}</option>`
     ).join('')}</optgroup>`
   ).join('');
+  if (available.some(p => String(p.id) === selectedMatch)) $('#simMatch').value = selectedMatch;
   $('#simulate').onclick = () => {
     let h = Number($('#scoreHome').value), a = Number($('#scoreAway').value);
     if ($('#scoreHome').value === '' || $('#scoreAway').value === '' || h === a || h < 0 || a < 0) { alert('Inserisci due punteggi validi e diversi.'); return; }
@@ -474,7 +487,22 @@ fetch('data/campionato.json').then(r => r.json()).then(data => {
   $('#reset').onclick = () => { sim = {}; render(); const msg = $('#simBulkNote'); if (msg) msg.textContent = 'Simulazioni azzerate. Puoi avviare una nuova simulazione.'; };
   installBulkButton();
   render();
-}).catch(e => { $('#nextTitle').textContent = 'Dati non caricati'; console.error(e); });
+}
+
+fetch('data/campionato.json').then(response => loadFipData(response)).catch(error => {
+  $('#nextTitle').textContent = 'Dati non caricati';
+  console.error(error);
+});
+
+document.addEventListener('fip:published', event => {
+  const url = new URL('data/campionato.json', location.href);
+  url.searchParams.set('check', event.detail);
+  fetch(url, { cache: 'no-store' }).then(response => loadFipData(response, event.detail)).catch(error => {
+    event.target.querySelector('[role="status"]').textContent =
+      'Controllo completato. Ricarica la pagina per mostrare i dati appena pubblicati.';
+    console.error(error);
+  });
+});
 
 // Elo discreto, senza modificare il foglio di stile del sito.
 (function installEloStyle(){

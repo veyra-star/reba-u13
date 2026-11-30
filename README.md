@@ -13,13 +13,14 @@ Sito statico a pagina unica. Aprire con un server locale, ad esempio `python3 -m
 
 Il [workflow dei risultati](https://github.com/veyra-star/reba-u13/actions/workflows/update.yml) è pianificato ogni giorno alle 07:17, 12:17, 15:17, 18:17, 20:17 e 22:47. GitHub Actions interpreta gli orari in `Europe/Rome` e applica automaticamente l'ora legale. Gli avvii possono arrivare in ritardo. Il workflow può partire anche manualmente o in seguito a modifiche ai file di sincronizzazione su `main`.
 
-**Controlla ora** apre GitHub Actions in una nuova scheda. Accedi con un account con accesso in scrittura al repository, seleziona **Run workflow** sul ramo `main` e segui lì lo stato dell'esecuzione. A pubblicazione completata, ricarica il sito per vedere l'ultimo controllo e i dati disponibili.
+**Controlla ora** avvia lo stesso workflow dal sito, dopo la verifica della chiave. Il sito segue la singola esecuzione e rilegge i dati quando il controllo è riuscito e l’ora dell’ultimo controllo è disponibile su GitHub Pages.
 
-### Avvio diretto tramite Cloudflare Worker
+### Cloudflare Worker
 
-Per abilitare l'avvio diretto servono un account Cloudflare con accesso a Workers e Zero Trust, un URL del Worker pubblicato, una policy Cloudflare Access con gli operatori autorizzati e una credenziale GitHub limitata a questo repository con permesso **Actions: write**. Al momento questa configurazione e le relative credenziali non sono disponibili in questo progetto.
-
-Il Worker dovrebbe verificare l'identità e l'autorizzazione dell'operatore, accettare l'avvio con `POST` protetto da CSRF e inviare il dispatch di `update.yml` su `main`. La credenziale GitHub va conservata come [segreto del Worker](https://developers.cloudflare.com/workers/configuration/secrets/). L'avanzamento va associato all'esecuzione restituita da GitHub e il sito va aggiornato quando i dati sono effettivamente pubblicati. [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) · [API GitHub per il dispatch](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
+- Dalla cartella `cloudflare` eseguire `npx wrangler@4 deploy`. Per verificare la configurazione prima di distribuire usare `npx wrangler@4 deploy --dry-run`.
+- Nel Worker aprire **Settings → Variables and Secrets**. Aggiungere come **Secret** `ADMIN_PASSWORD` (una chiave casuale di almeno 24 caratteri, con lettere, numeri, trattino o trattino basso) e `GITHUB_TOKEN` (fine-grained, solo repository `veyra-star/reba-u13`, permesso **Actions: Read and write**).
+- Il Worker limita le richieste per IP e gli avvii autorizzati per sede Cloudflare. I limiti Cloudflare sono approssimativi. Lo stato si legge con una ricevuta che scade dopo un’ora.
+- Per eseguire il collaudo aprire `/collaudo.html` sull’URL del Worker. Verificare il rifiuto di una chiave errata, poi avviare un controllo con la chiave impostata e attendere «Dati pubblicati sul sito». Prima di introdurre il pulsante sul sito, verificare anche che l’origine GitHub Pages sia autorizzata dal Worker.
 
 ## Formato risultati
 Ogni partita contiene `risultato: null`. Quando disponibile, impostare `risultato: [puntiCasa, puntiOspiti]`.
