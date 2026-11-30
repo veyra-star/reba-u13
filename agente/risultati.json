@@ -572,6 +572,19 @@
         33,
         56
       ]
+    },
+    "8749": {
+      "id": "8749",
+      "girone": "E",
+      "casa": "NOVARA BASKET",
+      "trasferta": "BCC DERTHONA BASKET",
+      "data": "29/11/2026",
+      "ora": "09:30",
+      "giornata": "5 andata",
+      "risultato": [
+        27,
+        60
+      ]
     }
   }
 }

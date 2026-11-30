@@ -1,11 +1,11 @@
 {
   "esito": "ok",
-  "ultimo_controllo_riuscito_utc": "2026-11-30T00:52:29+00:00",
-  "ultimo_tentativo_utc": "2026-11-30T00:52:29+00:00",
+  "ultimo_controllo_riuscito_utc": "2026-11-30T10:40:49+00:00",
+  "ultimo_tentativo_utc": "2026-11-30T10:40:49+00:00",
   "errori": [],
-  "nuovi_o_modificati": 0,
-  "totale_risultati": 44,
+  "nuovi_o_modificati": 1,
+  "totale_risultati": 45,
   "giornate_attese": 25,
   "giornate_verificate": 25,
-  "punteggi_verificati": 44
+  "punteggi_verificati": 45
 }
