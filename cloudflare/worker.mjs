@@ -57,7 +57,16 @@ async function dispatch(request, env, respond) {
   if (!dispatchLimit.success) return respond({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
 
   const result = await github('/actions/workflows/update.yml/dispatches', env, { ref: 'main' });
-  if (result.status !== 200) return respond({ error: 'dispatch_unconfirmed' }, 502);
+  if (result.status !== 200) {
+    const errors = {
+      401: 'github_token_invalid',
+      403: 'github_access_denied',
+      404: 'github_workflow_inaccessible',
+      422: 'github_dispatch_rejected',
+      429: 'github_rate_limited',
+    };
+    return respond({ error: errors[result.status] || 'dispatch_unconfirmed' }, 502);
+  }
   const { workflow_run_id: id } = await result.json();
   if (!Number.isSafeInteger(id) || id < 1) return respond({ error: 'dispatch_unconfirmed' }, 502);
 

@@ -104,3 +104,21 @@ test('tracks the exact dispatched run until current data reaches Pages', async t
   checkedAt = '2026-11-30T10:00:30Z';
   assert.deepEqual(await (await api.status(receipt)).json(), { state: 'published', checkedAt });
 });
+
+test('reports GitHub token and permission errors only to an authorized caller', async t => {
+  let upstreamStatus = 401;
+  const upstream = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ message: 'Upstream details' }, { status: upstreamStatus }));
+  const unauthorized = await fixture().start('wrong');
+  assert.deepEqual(await unauthorized.json(), { error: 'invalid_key' });
+  assert.equal(upstream.mock.callCount(), 0);
+
+  const invalid = await fixture().start(admin);
+  assert.equal(invalid.status, 502);
+  assert.deepEqual(await invalid.json(), { error: 'github_token_invalid' });
+
+  upstreamStatus = 403;
+  const denied = await fixture().start(admin);
+  assert.equal(denied.status, 502);
+  assert.deepEqual(await denied.json(), { error: 'github_access_denied' });
+});

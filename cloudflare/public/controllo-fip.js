@@ -32,6 +32,13 @@ if (panel) {
     return { response, data: await response.json() };
   }
 
+  const dispatchErrors = {
+    github_token_invalid: 'GitHub ha rifiutato il token configurato nel Worker.',
+    github_access_denied: 'GitHub ha negato l’accesso. Verifica che il token abbia Actions: Read and write.',
+    github_workflow_inaccessible: 'GitHub non rende disponibile il workflow a questo token.',
+    github_dispatch_rejected: 'GitHub ha rifiutato la richiesta di avvio del workflow.',
+    github_rate_limited: 'GitHub ha limitato le richieste. Riprova tra qualche minuto.',
+  };
   const messages = {
     queued: 'Controllo in coda…',
     running: 'Verifica dei risultati FIP in corso…',
@@ -114,7 +121,7 @@ if (panel) {
       } else if (response.status === 429) {
         status.textContent = 'Limite di richieste raggiunto. Riprova tra un minuto.';
       } else {
-        status.textContent = 'Avvio non confermato. Attendi un minuto prima di riprovare.';
+        status.textContent = dispatchErrors[data.error] || 'Avvio non confermato. Attendi un minuto prima di riprovare.';
       }
     } catch {
       status.textContent = 'Avvio non confermato. Attendi un minuto prima di riprovare.';
