@@ -131,3 +131,8 @@
 /* Risultati: stesso colore delle squadre, accento solo per quelli recenti. */
 .skin-alfieri .match .score,.skin-eridania .match .score{color:inherit}
 .skin-alfieri .match.fresh-result .score,.skin-eridania .match.fresh-result .score{color:var(--lime);font-weight:900}
+
+.pills .fip-check{display:inline-flex;align-items:center;padding:7px 13px;border:1px solid var(--lime);border-radius:50px;color:var(--lime);font-size:13px;font-weight:700;text-decoration:none}
+.pills .fip-check:hover{background:var(--lime);color:var(--bg)}
+.pills .fip-check:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.fip-check-help{display:block;margin-top:8px;color:var(--muted);font-size:12px}

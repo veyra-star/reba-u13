@@ -1,9 +1,10 @@
 name: Aggiorna risultati FIP
 on:
   schedule:
-    # Run even when GitHub starts a scheduled event late.
-    # Manual recovery trigger: 2026-11-28; schedule unchanged.
-    - cron: '17 * * * *'
+    - cron: '17 7,12,15,18,20 * * *'
+      timezone: Europe/Rome
+    - cron: '47 22 * * *'
+      timezone: Europe/Rome
   workflow_dispatch:
   push:
     branches: [main]
