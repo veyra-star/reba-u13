@@ -598,6 +598,19 @@
         63,
         51
       ]
+    },
+    "8689": {
+      "id": "8689",
+      "girone": "B",
+      "casa": "AREA PRO 2020",
+      "trasferta": "ERIDANIA BASKET",
+      "data": "30/11/2026",
+      "ora": "19:30",
+      "giornata": "5 andata",
+      "risultato": [
+        11,
+        73
+      ]
     }
   }
 }
