@@ -18,7 +18,6 @@ on:
       - '.github/workflows/update.yml'
 permissions:
   contents: write
-  pages: write
 concurrency:
   # Serialize both writers so their result commits do not race.
   group: reba-fip-writes
@@ -63,11 +62,6 @@ jobs:
       - name: Report incomplete FIP check
         if: steps.check.outcome == 'failure'
         run: exit 1
-      - name: Request a Pages build after a manual check
-        if: github.event_name == 'workflow_dispatch' && steps.check.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
       - name: Verify scores actually published on the site
         if: steps.check.outcome == 'success'
         run: python scripts/verify_published.py

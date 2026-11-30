@@ -11,7 +11,7 @@ Sito statico a pagina unica. Aprire con un server locale, ad esempio `python3 -m
 
 ## Controllo FIP
 
-Il [workflow dei risultati](https://github.com/veyra-star/reba-u13/actions/workflows/update.yml) è pianificato ogni giorno alle 07:17, 12:17, 15:17, 18:17, 20:17 e 22:47. GitHub Actions interpreta gli orari in `Europe/Rome` e applica automaticamente l'ora legale. Gli avvii possono arrivare in ritardo. Il workflow può partire anche manualmente o in seguito a modifiche ai file di sincronizzazione su `main`.
+Il [workflow dei risultati](https://github.com/veyra-star/reba-u13/actions/workflows/update.yml) è pianificato al minuto 17 di ogni ora. GitHub Actions interpreta gli orari in `Europe/Rome` e applica automaticamente l'ora legale. Gli avvii possono arrivare in ritardo. Il workflow può partire anche manualmente o in seguito a modifiche ai file di sincronizzazione su `main`.
 
 **Controlla ora** avvia lo stesso workflow dal sito, dopo la verifica della chiave. Il sito segue la singola esecuzione e rilegge i dati quando il controllo è riuscito e l’ora dell’ultimo controllo è disponibile su GitHub Pages.
 
