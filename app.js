@@ -438,8 +438,10 @@ async function loadFipData(response, expectedCheck) {
   }
   if (errors.length) {
     console.error('Calendario non valido:', errors);
+    if (expectedCheck) throw new Error('Calendario incompleto o non valido: ' + errors.join('; '));
     $('#status').textContent = 'ATTENZIONE: calendario incompleto, controllare la console.';
-    throw new Error('Calendario incompleto o non valido: ' + errors.join('; '));
+    alert('Calendario incompleto o non valido: ' + errors.join('; '));
+    return;
   }
   db = data;
   const selectedGroup = $('#matchGroup').value;
