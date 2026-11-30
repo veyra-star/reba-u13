@@ -1,5 +1,5 @@
 {
-  "tentativo_utc": "2026-11-29T18:20:01+00:00",
+  "tentativo_utc": "2026-11-30T00:52:29+00:00",
   "gironi": {
     "A": {
       "giornate": {
@@ -85,7 +85,7 @@
           }
         }
       },
-      "data_limite": "2026-11-29"
+      "data_limite": "2026-11-30"
     },
     "B": {
       "giornate": {
@@ -160,6 +160,7 @@
         "1:5": {
           "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=5",
           "codici_trovati": [
+            "8689",
             "8690"
           ],
           "risultati": {
@@ -170,7 +171,7 @@
           }
         }
       },
-      "data_limite": "2026-11-29"
+      "data_limite": "2026-11-30"
     },
     "C": {
       "giornate": {
@@ -250,7 +251,7 @@
           "risultati": {}
         }
       },
-      "data_limite": "2026-11-29"
+      "data_limite": "2026-11-30"
     },
     "D": {
       "giornate": {
@@ -336,7 +337,7 @@
           }
         }
       },
-      "data_limite": "2026-11-29"
+      "data_limite": "2026-11-30"
     },
     "E": {
       "giornate": {
@@ -422,7 +423,7 @@
           }
         }
       },
-      "data_limite": "2026-11-29"
+      "data_limite": "2026-11-30"
     }
   },
   "errori": []
