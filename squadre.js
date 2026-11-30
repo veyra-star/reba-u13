@@ -381,7 +381,7 @@ function render() {
   $('#teams').innerHTML = Object.entries(db.squadre).map(([g,teams]) => `<div><b>GIRONE ${escapeHTML(g)}</b>${teams.map(t => `<p>${escapeHTML(short(t))}</p>`).join('')}</div>`).join('');
   $('#simStatus').textContent = Object.keys(sim).length ? `${Object.keys(sim).length} simulazione/i attiva/e · risultati non ufficiali` : '';
 }
-fetch('data/campionato.json').then(r => r.json()).then(data => {
+fetch('data/campionato.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
   db = data;
   // Controllo strutturale: ogni girone deve avere 20 gare, ogni squadra 8.
   const errors = [];

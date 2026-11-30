@@ -2,7 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const source = fs.readFileSync('app.js', 'utf8').split("fetch('data/campionato.json')")[0];
+const source = fs.readFileSync('app.js', 'utf8').split("\nfetch('data/campionato.json'")[0];
 const R = 'POLISPORTIVA REBA', B = 'POLISPORTIVA REBA BIANCO';
 function setup(teams, games) {
   const context = vm.createContext({console, Date, Math});
