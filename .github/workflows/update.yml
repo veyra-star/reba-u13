@@ -1,9 +1,8 @@
 name: Aggiorna risultati FIP
 on:
   schedule:
-    - cron: '17 7,12,15,18,20 * * *'
-      timezone: Europe/Rome
-    - cron: '47 22 * * *'
+    # Hourly, staggered checks. Run even when GitHub starts the event late.
+    - cron: '17 * * * *'
       timezone: Europe/Rome
   workflow_dispatch:
   push:
