@@ -70,14 +70,34 @@ class VenueTests(unittest.TestCase):
         self.assertTrue(errors)
         self.assertEqual(db, previous)
 
-    def test_refresh_covers_all_eight_rounds_including_future(self):
+    def test_refresh_covers_both_focus_groups_including_future(self):
         db = {'partite': copy.deepcopy(GAMES)}
         fetch = Mock(return_value=Mock(text=HTML))
         u.refresh_venues(db, fetch)
-        self.assertEqual(fetch.call_count, 8)
+        self.assertEqual(fetch.call_count, 16)
         self.assertTrue(any('codice_ar=0' in call.args[0] for call in fetch.call_args_list))
-        self.assertTrue(all('codice_girone=86098' in call.args[0] for call in fetch.call_args_list))
+        self.assertEqual({86096, 86098}, {int(call.args[0].split('codice_girone=')[1].split('&')[0]) for call in fetch.call_args_list})
         self.assertEqual([g['id'] for g in db['partite'] if 'campo_gioco' in g], ['8726'])
+
+
+    def test_alfieri_and_eridania_girone_b(self):
+        games = [g for g in GAMES if g['girone'] == 'B' and (
+            'ALFIERI BASKET' in (g['casa'], g['trasferta']) or
+            'ERIDANIA BASKET' in (g['casa'], g['trasferta']))]
+        self.assertTrue(games)
+        example = games[0]
+        template = BeautifulSoup(HTML, 'html.parser')
+        card = template.select_one('.results-matches__match')
+        card.select_one('.results-matches__match__info .ref').string = str(example['id'])
+        labels = card.select('.teams > .team .team__name')
+        self.assertEqual(len(labels), 2)
+        labels[0].string = example['casa']
+        labels[1].string = example['trasferta']
+        venue = u.extract_venues(str(template), [example])
+        self.assertIn(example['id'], venue)
+        self.assertEqual(venue[example['id']]['nome'], 'Palazzetto Comunale')
+        self.assertTrue(u.is_venue_fixture(example))
+        self.assertFalse(u.is_venue_fixture({**example, 'girone': 'A'}))
 
 
 if __name__ == '__main__':
