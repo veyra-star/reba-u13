@@ -1,5 +1,5 @@
 {
-  "tentativo_utc": "2026-11-30T20:21:49+00:00",
+  "tentativo_utc": "2026-12-01T08:45:41+00:00",
   "gironi": {
     "A": {
       "giornate": {
@@ -78,6 +78,10 @@
             "8670"
           ],
           "risultati": {
+            "8669": [
+              80,
+              52
+            ],
             "8670": [
               33,
               56
@@ -85,7 +89,7 @@
           }
         }
       },
-      "data_limite": "2026-11-30"
+      "data_limite": "2026-12-01"
     },
     "B": {
       "giornate": {
@@ -175,7 +179,7 @@
           }
         }
       },
-      "data_limite": "2026-11-30"
+      "data_limite": "2026-12-01"
     },
     "C": {
       "giornate": {
@@ -252,10 +256,15 @@
           "codici_trovati": [
             "8710"
           ],
-          "risultati": {}
+          "risultati": {
+            "8710": [
+              56,
+              41
+            ]
+          }
         }
       },
-      "data_limite": "2026-11-30"
+      "data_limite": "2026-12-01"
     },
     "D": {
       "giornate": {
@@ -345,7 +354,7 @@
           }
         }
       },
-      "data_limite": "2026-11-30"
+      "data_limite": "2026-12-01"
     },
     "E": {
       "giornate": {
@@ -435,7 +444,7 @@
           }
         }
       },
-      "data_limite": "2026-11-30"
+      "data_limite": "2026-12-01"
     }
   },
   "errori": []

@@ -611,6 +611,32 @@
         11,
         73
       ]
+    },
+    "8669": {
+      "id": "8669",
+      "girone": "A",
+      "casa": "PROMO CUNEO BASKET",
+      "trasferta": "GATORS",
+      "data": "29/11/2026",
+      "ora": "15:00",
+      "giornata": "5 andata",
+      "risultato": [
+        80,
+        52
+      ]
+    },
+    "8710": {
+      "id": "8710",
+      "girone": "C",
+      "casa": "LETTERA 22 A.S.D.",
+      "trasferta": "USAC RIVAROLO BK 2009",
+      "data": "29/11/2026",
+      "ora": "15:00",
+      "giornata": "5 andata",
+      "risultato": [
+        56,
+        41
+      ]
     }
   }
 }
