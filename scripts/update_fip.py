@@ -50,11 +50,20 @@ def is_reba_fixture(game):
     return game.get('girone') == 'D' and 'POLISPORTIVA REBA' in (game['casa'], game['trasferta'])
 
 
+def is_venue_fixture(game):
+    """Only the main REBA, Alfieri and Eridania games have venue enrichment."""
+    return is_reba_fixture(game) or (
+        game.get('girone') == 'B' and
+        any(team in (game['casa'], game['trasferta'])
+            for team in ('ALFIERI BASKET', 'ERIDANIA BASKET'))
+    )
+
+
 def extract_venues(html, fixtures):
-    """Read Campo di gioco inside the Info panel of the exact REBA match."""
+    """Read Campo di gioco inside the Info panel of a selected team's match."""
     soup = BeautifulSoup(html, 'html.parser')
     updates = {}
-    for game in filter(is_reba_fixture, fixtures):
+    for game in filter(is_venue_fixture, fixtures):
         candidates = []
         for card in soup.select('.results-matches__match'):
             refs = card.select('.results-matches__match__info .ref')
@@ -84,7 +93,7 @@ def extract_venues(html, fixtures):
 
 
 def refresh_venues(db, fetch=None):
-    """Refresh every REBA round, including future fixtures and later corrections.
+    """Refresh REBA, Alfieri and Eridania rounds, including future fixtures and corrections.
 
     Errors retain previous per-game data and do not interrupt score synchronization.
     """
@@ -92,15 +101,15 @@ def refresh_venues(db, fetch=None):
     rounds = {}
     errors = []
     changed = 0
-    for game in filter(is_reba_fixture, db['partite']):
+    for game in filter(is_venue_fixture, db['partite']):
         match = re.fullmatch(r'(\d+)\s+(andata|ritorno)', game['giornata'], re.I)
         if not match:
             errors.append(f'Sede {game["id"]}: giornata sconosciuta')
             continue
-        key = (1 if match[2].lower() == 'andata' else 0, int(match[1]))
+        key = (game['girone'], 1 if match[2].lower() == 'andata' else 0, int(match[1]))
         rounds.setdefault(key, []).append(game)
-    for (ar, giornata), games in sorted(rounds.items()):
-        source = url_for('D', ar, giornata)
+    for (group, ar, giornata), games in sorted(rounds.items()):
+        source = url_for(group, ar, giornata)
         try:
             response = fetch(source)
             response.raise_for_status()
@@ -116,7 +125,7 @@ def refresh_venues(db, fetch=None):
                     game['campo_gioco'] = {**venue, 'acquisito_il': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}
                     changed += 1
         except (requests.RequestException, ValueError) as exc:
-            errors.append(f'Sedi D ar={ar} giornata={giornata}: {exc}')
+            errors.append(f'Sedi {group} ar={ar} giornata={giornata}: {exc}')
     return changed, errors
 
 
@@ -191,7 +200,7 @@ def main():
             DATA.write_text(json.dumps(db, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         for error in errors:
             print(error, file=sys.stderr)
-        print(f'New/changed verified REBA venues: {changed}')
+        print(f'New/changed verified focus-team venues: {changed}')
         return 1 if errors else 0
     updates = {}
     errors = []
