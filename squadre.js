@@ -110,7 +110,21 @@ function currentRatings() {
 function renderNext(p, ratings) {
   $('#nextTitle').innerHTML = p ? `<span class="next-team">${escapeHTML(skin.name)}<span class="next-rating">${eloLabel(skin.team, ratings)}</span></span><span class="next-vs">${isFocus(p.casa) ? 'VS' : '@'}</span><span class="next-team">${escapeHTML(short(isFocus(p.casa) ? p.trasferta : p.casa))}<span class="next-rating">${eloLabel(isFocus(p.casa) ? p.trasferta : p.casa, ratings)}</span></span>` : 'Nessuna prossima gara in calendario';
   $('#nextInfo').textContent = p ? `${when(p)} · Girone ${p.girone}` : '';
-
+  let el = $('#nextVenue');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'nextVenue';
+    el.style.marginTop = '12px';
+    $('#nextInfo').insertAdjacentElement('afterend', el);
+  }
+  if (!p) { el.innerHTML = ''; return; }
+  const venue = p.campo_gioco;
+  if (!venue?.nome || !venue?.indirizzo) {
+    el.innerHTML = '<div>📍 Indirizzo palestra da confermare</div>';
+    return;
+  }
+  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(venue.indirizzo);
+  el.innerHTML = `<div>🏟️ ${escapeHTML(venue.nome)}</div><div>📍 ${escapeHTML(venue.indirizzo)} · <a href="${escapeHTML(maps)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Indicazioni ↗</a></div>`;
 }
 // REBA v4.01: Elo retrospettivo per girone, base 1000 e nessun favorito.
 const INITIAL_RATING = 1000;
