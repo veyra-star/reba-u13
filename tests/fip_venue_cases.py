@@ -74,7 +74,7 @@ class VenueTests(unittest.TestCase):
         db = {'partite': copy.deepcopy(GAMES)}
         fetch = Mock(return_value=Mock(text=HTML))
         u.refresh_venues(db, fetch)
-        self.assertEqual(fetch.call_count, 16)
+        self.assertEqual(fetch.call_count, 18)
         self.assertTrue(any('codice_ar=0' in call.args[0] for call in fetch.call_args_list))
         self.assertEqual({86096, 86098}, {int(call.args[0].split('codice_girone=')[1].split('&')[0]) for call in fetch.call_args_list})
         self.assertEqual([g['id'] for g in db['partite'] if 'campo_gioco' in g], ['8726'])
