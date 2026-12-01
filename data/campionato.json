@@ -289,7 +289,14 @@
         5,
         113
       ],
-      "acquisito_il": "2026-11-05T14:45:46+00:00"
+      "acquisito_il": "2026-11-05T14:45:46+00:00",
+      "campo_gioco": {
+        "nome": "Palestra S.El. Pasta",
+        "indirizzo": "Via Leopardi 13 - Fraz. Pasta 10040 RIVALTA DI TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Leopardi+13+-+Fraz.+Pasta+10040+RIVALTA+DI+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=1",
+        "acquisito_il": "2026-12-01T18:50:48+00:00"
+      }
     },
     {
       "id": "8682",
@@ -331,7 +338,14 @@
         79,
         32
       ],
-      "acquisito_il": "2026-11-09T16:34:43+00:00"
+      "acquisito_il": "2026-11-09T16:34:43+00:00",
+      "campo_gioco": {
+        "nome": "Palestra",
+        "indirizzo": "Via Fossano 8 10144 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Fossano+8+10144+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=2",
+        "acquisito_il": "2026-12-01T18:50:49+00:00"
+      }
     },
     {
       "id": "8685",
@@ -359,7 +373,14 @@
         74,
         39
       ],
-      "acquisito_il": "2026-11-14T19:13:57+00:00"
+      "acquisito_il": "2026-11-14T19:13:57+00:00",
+      "campo_gioco": {
+        "nome": "Pal. RIV",
+        "indirizzo": "Viale Dogali 12 10133 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Viale+Dogali+12+10133+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=3",
+        "acquisito_il": "2026-12-01T18:50:50+00:00"
+      }
     },
     {
       "id": "8687",
@@ -373,7 +394,14 @@
         34,
         85
       ],
-      "acquisito_il": "2026-11-23T07:33:27+00:00"
+      "acquisito_il": "2026-11-23T07:33:27+00:00",
+      "campo_gioco": {
+        "nome": "Palestra S.El. Pasta",
+        "indirizzo": "Via Leopardi 13 - Fraz. Pasta 10040 RIVALTA DI TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Leopardi+13+-+Fraz.+Pasta+10040+RIVALTA+DI+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=4",
+        "acquisito_il": "2026-12-01T18:50:51+00:00"
+      }
     },
     {
       "id": "8688",
@@ -387,7 +415,14 @@
         63,
         43
       ],
-      "acquisito_il": "2026-11-21T21:38:49+00:00"
+      "acquisito_il": "2026-11-21T21:38:49+00:00",
+      "campo_gioco": {
+        "nome": "Pal. RIV",
+        "indirizzo": "Viale Dogali 12 10133 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Viale+Dogali+12+10133+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=4",
+        "acquisito_il": "2026-12-01T18:50:51+00:00"
+      }
     },
     {
       "id": "8689",
@@ -401,7 +436,14 @@
         11,
         73
       ],
-      "acquisito_il": "2026-11-30T20:22:47+00:00"
+      "acquisito_il": "2026-11-30T20:22:47+00:00",
+      "campo_gioco": {
+        "nome": "Palestra Sc. El. 'I.Calvino'",
+        "indirizzo": "Via Piossasco 57 10040 RIVALTA DI TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Piossasco+57+10040+RIVALTA+DI+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=5",
+        "acquisito_il": "2026-12-01T18:50:52+00:00"
+      }
     },
     {
       "id": "8690",
@@ -415,7 +457,14 @@
         60,
         42
       ],
-      "acquisito_il": "2026-11-28T21:17:03+00:00"
+      "acquisito_il": "2026-11-28T21:17:03+00:00",
+      "campo_gioco": {
+        "nome": "Palazzetto Pertini",
+        "indirizzo": "Piazza Berlinguer 10028 TROFARELLO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Piazza+Berlinguer+10028+TROFARELLO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=1&giornata=5",
+        "acquisito_il": "2026-12-01T18:50:52+00:00"
+      }
     },
     {
       "id": "8691",
@@ -435,7 +484,14 @@
       "data": "06/12/2026",
       "ora": "15:30",
       "giornata": "1 ritorno",
-      "risultato": null
+      "risultato": null,
+      "campo_gioco": {
+        "nome": "Pal. RIV",
+        "indirizzo": "Viale Dogali 12 10133 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Viale+Dogali+12+10133+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=1",
+        "acquisito_il": "2026-12-01T18:50:43+00:00"
+      }
     },
     {
       "id": "8693",
@@ -455,7 +511,14 @@
       "data": "13/12/2026",
       "ora": "09:00",
       "giornata": "2 ritorno",
-      "risultato": null
+      "risultato": null,
+      "campo_gioco": {
+        "nome": "Palestra Sc. El. 'I.Calvino'",
+        "indirizzo": "Via Piossasco 57 10040 RIVALTA DI TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Piossasco+57+10040+RIVALTA+DI+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=2",
+        "acquisito_il": "2026-12-01T18:50:44+00:00"
+      }
     },
     {
       "id": "8695",
@@ -475,7 +538,14 @@
       "data": "20/12/2026",
       "ora": "09:00",
       "giornata": "3 ritorno",
-      "risultato": null
+      "risultato": null,
+      "campo_gioco": {
+        "nome": "Palestra",
+        "indirizzo": "Via Fossano 8 10144 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Fossano+8+10144+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=3",
+        "acquisito_il": "2026-12-01T18:50:45+00:00"
+      }
     },
     {
       "id": "8697",
@@ -485,7 +555,14 @@
       "data": "10/01/2027",
       "ora": "09:00",
       "giornata": "4 ritorno",
-      "risultato": null
+      "risultato": null,
+      "campo_gioco": {
+        "nome": "Palestra",
+        "indirizzo": "Via Fossano 8 10144 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Fossano+8+10144+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=4",
+        "acquisito_il": "2026-12-01T18:50:46+00:00"
+      }
     },
     {
       "id": "8698",
@@ -495,7 +572,14 @@
       "data": "09/01/2027",
       "ora": "18:30",
       "giornata": "4 ritorno",
-      "risultato": null
+      "risultato": null,
+      "campo_gioco": {
+        "nome": "Pala Gialdo",
+        "indirizzo": "Strada San Silvestro snc 10023 CHIERI (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Strada+San+Silvestro+snc+10023+CHIERI+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=4",
+        "acquisito_il": "2026-12-01T18:50:46+00:00"
+      }
     },
     {
       "id": "8699",
@@ -505,7 +589,14 @@
       "data": "15/01/2027",
       "ora": "19:15",
       "giornata": "5 ritorno",
-      "risultato": null
+      "risultato": null,
+      "campo_gioco": {
+        "nome": "Palestra Parri",
+        "indirizzo": "Via Tiziano 39 10126 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Tiziano+39+10126+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=5",
+        "acquisito_il": "2026-12-01T18:50:47+00:00"
+      }
     },
     {
       "id": "8700",
@@ -515,7 +606,14 @@
       "data": "17/01/2027",
       "ora": "09:00",
       "giornata": "5 ritorno",
-      "risultato": null
+      "risultato": null,
+      "campo_gioco": {
+        "nome": "Palestra",
+        "indirizzo": "Via Fossano 8 10144 TORINO (TO)",
+        "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Fossano+8+10144+TORINO+%28TO%29",
+        "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=5",
+        "acquisito_il": "2026-12-01T18:50:47+00:00"
+      }
     },
     {
       "id": "8701",
@@ -1289,5 +1387,5 @@
     }
   ],
   "ultimo_aggiornamento_fip": "2026-12-01T08:36:04+00:00",
-  "ultimo_controllo_fip": "2026-12-01T08:36:04+00:00"
+  "ultimo_controllo_fip": "2026-12-01T18:50:43+00:00"
 }
