@@ -87,7 +87,7 @@ class VenueTests(unittest.TestCase):
         self.assertTrue(games)
         example = games[0]
         template = BeautifulSoup(HTML, 'html.parser')
-        card = template.select_one('.results-matches__match')
+        card = next(card for card in template.select('.results-matches__match') if card.select_one('.results-matches__match__info .ref').get_text(strip=True).lstrip('0') == GAME['id'])
         card.select_one('.results-matches__match__info .ref').string = str(example['id'])
         labels = card.select('.teams > .team .team__name')
         self.assertEqual(len(labels), 2)
