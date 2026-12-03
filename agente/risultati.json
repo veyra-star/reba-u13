@@ -637,6 +637,19 @@
         56,
         41
       ]
+    },
+    "8709": {
+      "id": "8709",
+      "girone": "C",
+      "casa": "BASKET NOLE",
+      "trasferta": "BASKET VENARIA",
+      "data": "02/12/2026",
+      "ora": "18:00",
+      "giornata": "5 andata",
+      "risultato": [
+        50,
+        28
+      ]
     }
   }
 }

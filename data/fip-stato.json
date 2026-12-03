@@ -1,9 +1,9 @@
 {
-  "ultimo_tentativo_utc": "2026-12-02T07:00:49+00:00",
+  "ultimo_tentativo_utc": "2026-12-03T08:22:14+00:00",
   "esito": "ok",
   "giornate_attese": 25,
   "giornate_verificate": 25,
-  "punteggi_verificati": 49,
+  "punteggi_verificati": 50,
   "errori": [],
-  "ultimo_controllo_riuscito_utc": "2026-12-02T07:00:49+00:00"
+  "ultimo_controllo_riuscito_utc": "2026-12-03T08:22:14+00:00"
 }
