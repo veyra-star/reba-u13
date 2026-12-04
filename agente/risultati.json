@@ -650,6 +650,19 @@
         50,
         28
       ]
+    },
+    "8751": {
+      "id": "8751",
+      "girone": "E",
+      "casa": "A.S.D. OLYMPIA BASKET 2000",
+      "trasferta": "BCC DERTHONA BASKET",
+      "data": "04/12/2026",
+      "ora": "18:15",
+      "giornata": "1 ritorno",
+      "risultato": [
+        72,
+        22
+      ]
     }
   }
 }
