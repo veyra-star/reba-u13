@@ -663,6 +663,45 @@
         72,
         22
       ]
+    },
+    "8672": {
+      "id": "8672",
+      "girone": "A",
+      "casa": "OLIMPO BASKET ALBA",
+      "trasferta": "BANCA B.T.M.",
+      "data": "05/12/2026",
+      "ora": "17:00",
+      "giornata": "1 ritorno",
+      "risultato": [
+        43,
+        67
+      ]
+    },
+    "8691": {
+      "id": "8691",
+      "girone": "B",
+      "casa": "AREA PRO 2020",
+      "trasferta": "BEA CHIERI SSDRL",
+      "data": "05/12/2026",
+      "ora": "11:30",
+      "giornata": "1 ritorno",
+      "risultato": [
+        32,
+        73
+      ]
+    },
+    "8692": {
+      "id": "8692",
+      "girone": "B",
+      "casa": "ERIDANIA BASKET",
+      "trasferta": "POLISPORTIVA PASTA",
+      "data": "06/12/2026",
+      "ora": "15:30",
+      "giornata": "1 ritorno",
+      "risultato": [
+        58,
+        25
+      ]
     }
   }
 }
