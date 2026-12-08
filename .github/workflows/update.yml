@@ -1,8 +1,8 @@
 name: Aggiorna risultati FIP
 on:
   schedule:
-    # Hourly, staggered checks. Run even when GitHub starts the event late.
-    - cron: '17 * * * *'
+    # Keep both scheduled checks in the same workflow.
+    - cron: '17,47 * * * *'
       timezone: Europe/Rome
   workflow_dispatch:
   push:
@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  # Serialize both writers so their result commits do not race.
+  # Serialize scheduled, manual, and push-triggered updates.
   group: reba-fip-writes
   cancel-in-progress: false
 jobs:
