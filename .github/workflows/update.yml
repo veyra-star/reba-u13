@@ -1,4 +1,4 @@
-name: Aggiorna risultati FIP
+name: Aggiornamento Reba
 on:
   schedule:
     # Run at the selected hours in Italian local time.
