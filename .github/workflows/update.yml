@@ -1,8 +1,8 @@
 name: Aggiorna risultati FIP
 on:
   schedule:
-    # Keep both scheduled checks in the same workflow.
-    - cron: '17,47 * * * *'
+    # Run at the selected hours in Italian local time.
+    - cron: '0 0,7,8,9,13,14,17,18,19,20,21,22,23 * * *'
       timezone: Europe/Rome
   workflow_dispatch:
   push:
