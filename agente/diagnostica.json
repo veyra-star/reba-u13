@@ -1,5 +1,5 @@
 {
-  "tentativo_utc": "2026-12-07T14:17:24+00:00",
+  "tentativo_utc": "2026-12-08T03:50:21+00:00",
   "gironi": {
     "A": {
       "giornate": {
@@ -102,7 +102,7 @@
           }
         }
       },
-      "data_limite": "2026-12-07"
+      "data_limite": "2026-12-08"
     },
     "B": {
       "giornate": {
@@ -209,7 +209,7 @@
           }
         }
       },
-      "data_limite": "2026-12-07"
+      "data_limite": "2026-12-08"
     },
     "C": {
       "giornate": {
@@ -307,7 +307,7 @@
           }
         }
       },
-      "data_limite": "2026-12-07"
+      "data_limite": "2026-12-08"
     },
     "D": {
       "giornate": {
@@ -405,7 +405,7 @@
           }
         }
       },
-      "data_limite": "2026-12-07"
+      "data_limite": "2026-12-08"
     },
     "E": {
       "giornate": {
@@ -508,7 +508,7 @@
           }
         }
       },
-      "data_limite": "2026-12-07"
+      "data_limite": "2026-12-08"
     }
   },
   "errori": []
