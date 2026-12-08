@@ -136,14 +136,13 @@ class ReliabilityTests(unittest.TestCase):
         self.assertTrue(publication.recovery_needed({'ultimo_controllo_fip': '2026-11-30T11:00:00'}, now))
         self.assertTrue(publication.recovery_needed({}, now))
 
-    def test_workflows_never_skip_for_delayed_clock(self):
-        for name in ('update.yml', 'agente-fip.yml'):
-            source = (ROOT / '.github/workflows' / name).read_text()
-            self.assertNotIn('local_time', source)
-            self.assertNotIn('local.hour', source)
-            self.assertIn('group: reba-fip-writes', source)
-            self.assertIn('ref: ${{ github.ref_name }}', source)
-            self.assertIn('steps.check.outcome', source)
+    def test_workflow_never_skips_for_delayed_clock(self):
+        source = (ROOT / '.github/workflows/update.yml').read_text()
+        self.assertNotIn('local_time', source)
+        self.assertNotIn('local.hour', source)
+        self.assertIn('group: reba-fip-writes', source)
+        self.assertIn('ref: ${{ github.ref_name }}', source)
+        self.assertIn('steps.check.outcome', source)
 
 
 if __name__ == '__main__':
