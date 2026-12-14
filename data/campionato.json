@@ -227,7 +227,11 @@
       "data": "12/12/2026",
       "ora": "14:30",
       "giornata": "2 ritorno",
-      "risultato": null
+      "risultato": [
+        37,
+        90
+      ],
+      "acquisito_il": "2026-12-14T03:50:38+00:00"
     },
     {
       "id": "8675",
@@ -824,7 +828,11 @@
       "data": "13/12/2026",
       "ora": "14:30",
       "giornata": "2 ritorno",
-      "risultato": null
+      "risultato": [
+        57,
+        24
+      ],
+      "acquisito_il": "2026-12-14T03:50:38+00:00"
     },
     {
       "id": "8715",
@@ -1373,7 +1381,11 @@
       "data": "13/12/2026",
       "ora": "11:00",
       "giornata": "2 ritorno",
-      "risultato": null
+      "risultato": [
+        24,
+        159
+      ],
+      "acquisito_il": "2026-12-14T03:50:38+00:00"
     },
     {
       "id": "8754",
@@ -1383,7 +1395,11 @@
       "data": "13/12/2026",
       "ora": "11:00",
       "giornata": "2 ritorno",
-      "risultato": null
+      "risultato": [
+        96,
+        14
+      ],
+      "acquisito_il": "2026-12-14T03:50:38+00:00"
     },
     {
       "id": "8755",
@@ -1446,6 +1462,6 @@
       "risultato": null
     }
   ],
-  "ultimo_aggiornamento_fip": "2026-12-13T06:28:22+00:00",
-  "ultimo_controllo_fip": "2026-12-13T10:01:59+00:00"
+  "ultimo_aggiornamento_fip": "2026-12-14T03:50:38+00:00",
+  "ultimo_controllo_fip": "2026-12-14T03:50:38+00:00"
 }
