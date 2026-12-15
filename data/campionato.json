@@ -535,14 +535,18 @@
       "data": "13/12/2026",
       "ora": "09:00",
       "giornata": "2 ritorno",
-      "risultato": null,
+      "risultato": [
+        25,
+        80
+      ],
       "campo_gioco": {
         "nome": "Palestra Sc. El. 'I.Calvino'",
         "indirizzo": "Via Piossasco 57 10040 RIVALTA DI TORINO (TO)",
         "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Piossasco+57+10040+RIVALTA+DI+TORINO+%28TO%29",
         "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=2",
         "acquisito_il": "2026-12-01T18:50:44+00:00"
-      }
+      },
+      "acquisito_il": "2026-12-15T12:42:32+00:00"
     },
     {
       "id": "8695",
@@ -1462,6 +1466,6 @@
       "risultato": null
     }
   ],
-  "ultimo_aggiornamento_fip": "2026-12-14T03:50:38+00:00",
-  "ultimo_controllo_fip": "2026-12-15T01:59:29+00:00"
+  "ultimo_aggiornamento_fip": "2026-12-15T12:42:32+00:00",
+  "ultimo_controllo_fip": "2026-12-15T12:42:32+00:00"
 }
