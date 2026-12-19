@@ -1421,7 +1421,11 @@
       "data": "19/12/2026",
       "ora": "15:00",
       "giornata": "3 ritorno",
-      "risultato": null
+      "risultato": [
+        124,
+        27
+      ],
+      "acquisito_il": "2026-12-19T17:41:17+00:00"
     },
     {
       "id": "8756",
@@ -1474,6 +1478,6 @@
       "risultato": null
     }
   ],
-  "ultimo_aggiornamento_fip": "2026-12-19T13:18:43+00:00",
-  "ultimo_controllo_fip": "2026-12-19T13:18:43+00:00"
+  "ultimo_aggiornamento_fip": "2026-12-19T17:41:17+00:00",
+  "ultimo_controllo_fip": "2026-12-19T17:41:17+00:00"
 }
