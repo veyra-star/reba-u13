@@ -241,7 +241,11 @@
       "data": "17/12/2026",
       "ora": "19:15",
       "giornata": "3 ritorno",
-      "risultato": null
+      "risultato": [
+        72,
+        31
+      ],
+      "acquisito_il": "2026-12-19T13:18:43+00:00"
     },
     {
       "id": "8676",
@@ -251,7 +255,11 @@
       "data": "17/12/2026",
       "ora": "18:00",
       "giornata": "3 ritorno",
-      "risultato": null
+      "risultato": [
+        33,
+        60
+      ],
+      "acquisito_il": "2026-12-19T13:18:43+00:00"
     },
     {
       "id": "8677",
@@ -1466,6 +1474,6 @@
       "risultato": null
     }
   ],
-  "ultimo_aggiornamento_fip": "2026-12-15T12:42:32+00:00",
-  "ultimo_controllo_fip": "2026-12-19T02:16:48+00:00"
+  "ultimo_aggiornamento_fip": "2026-12-19T13:18:43+00:00",
+  "ultimo_controllo_fip": "2026-12-19T13:18:43+00:00"
 }
