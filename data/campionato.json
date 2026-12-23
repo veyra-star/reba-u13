@@ -533,7 +533,11 @@
       "data": "13/12/2026",
       "ora": "11:30",
       "giornata": "2 ritorno",
-      "risultato": null
+      "risultato": [
+        72,
+        29
+      ],
+      "acquisito_il": "2026-12-23T13:57:32+00:00"
     },
     {
       "id": "8694",
@@ -574,14 +578,18 @@
       "data": "20/12/2026",
       "ora": "09:00",
       "giornata": "3 ritorno",
-      "risultato": null,
+      "risultato": [
+        51,
+        50
+      ],
       "campo_gioco": {
         "nome": "Palestra",
         "indirizzo": "Via Fossano 8 10144 TORINO (TO)",
         "maps_url": "https://www.google.com/maps/search/?api=1&query=Via+Fossano+8+10144+TORINO+%28TO%29",
         "fonte": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=PI&comitato_codice=RPI&sesso=F&codice_campionato=U13%2FF&codice_fase=1&codice_girone=86096&codice_ar=0&giornata=3",
         "acquisito_il": "2026-12-01T18:50:45+00:00"
-      }
+      },
+      "acquisito_il": "2026-12-23T13:57:32+00:00"
     },
     {
       "id": "8697",
@@ -1494,6 +1502,6 @@
       "risultato": null
     }
   ],
-  "ultimo_aggiornamento_fip": "2026-12-22T14:13:38+00:00",
-  "ultimo_controllo_fip": "2026-12-23T03:22:58+00:00"
+  "ultimo_aggiornamento_fip": "2026-12-23T13:57:32+00:00",
+  "ultimo_controllo_fip": "2026-12-23T13:57:32+00:00"
 }
